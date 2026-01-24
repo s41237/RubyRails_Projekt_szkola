@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Package services" %>
+
+<h1>Package services</h1>
+
+<div id="package_services">
+  <% @package_services.each do |package_service| %>
+    <%= render package_service %>
+    <p>
+      <%= link_to "Show this package service", package_service %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New package service", new_package_service_path %>

@@ -1,0 +1,62 @@
+<%= form_with(model: package, local: true) do |form| %>
+  <% if package.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(package.errors.count, "error") %> prohibited this package from being saved:</h2>
+
+      <ul>
+        <% package.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Dane paczki -->
+  <div>
+    <%= form.label :tracking_number, "Tracking number" %>
+    <%= form.text_field :tracking_number %>
+  </div>
+
+  <div>
+    <%= form.label :sender_address, "Sender address" %>
+    <%= form.text_field :sender_address %>
+  </div>
+
+  <div>
+    <%= form.label :receiver_address, "Receiver address" %>
+    <%= form.text_field :receiver_address %>
+  </div>
+
+  <div>
+    <%= form.label :status, "Status" %>
+    <%= form.text_field :status %>
+  </div>
+
+  <div>
+    <%= form.label :weight, "Weight" %>
+    <%= form.number_field :weight, step: 0.1 %>
+  </div>
+
+  <!-- Kurier -->
+  <div>
+    <%= form.label :courier_id, "Courier" %>
+    <%= form.collection_select :courier_id, Courier.all, :id,
+                               :first_name, prompt: "Choose courier" %>
+  </div>
+
+  <!-- Usługi dodatkowe (wiele-do-wielu) -->
+  <div>
+    <%= form.label :additional_service_ids, "Additional services" %><br>
+    <%= form.collection_check_boxes :additional_service_ids,
+                                    AdditionalService.all, :id, :name do |b| %>
+      <div>
+        <%= b.check_box %>
+        <%= b.text %>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

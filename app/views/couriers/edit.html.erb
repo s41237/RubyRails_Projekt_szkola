@@ -1,0 +1,12 @@
+<% content_for :title, "Editing courier" %>
+
+<h1>Editing courier</h1>
+
+<%= render "form", courier: @courier %>
+
+<br>
+
+<div>
+  <%= link_to "Show this courier", @courier %> |
+  <%= link_to "Back to couriers", couriers_path %>
+</div>

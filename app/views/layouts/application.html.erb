@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Courier System</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+
+<body>
+<header class="navbar">
+  <div class="container navbar-inner">
+    <div class="navbar-brand">Courier System</div>
+    <nav class="navbar-links">
+      <%= link_to "Couriers", couriers_path %>
+      <%= link_to "Packages", packages_path %>
+      <%= link_to "Additional services", additional_services_path %>
+      <%= link_to "Package services", package_services_path %>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <% if notice %>
+    <p class="flash notice"><%= notice %></p>
+  <% end %>
+  <% if alert %>
+    <p class="flash alert"><%= alert %></p>
+  <% end %>
+
+  <%= yield %>
+</main>
+</body>
+</html>

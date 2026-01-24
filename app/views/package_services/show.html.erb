@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @package_service %>
+
+<div>
+  <%= link_to "Edit this package service", edit_package_service_path(@package_service) %> |
+  <%= link_to "Back to package services", package_services_path %>
+
+  <%= button_to "Destroy this package service", @package_service, method: :delete %>
+</div>

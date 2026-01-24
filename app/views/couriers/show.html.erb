@@ -1,0 +1,23 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @courier %>
+
+<div>
+  <%= link_to "Edit this courier", edit_courier_path(@courier) %> |
+  <%= link_to "Back to couriers", couriers_path %>
+
+  <%= button_to "Destroy this courier", @courier, method: :delete %>
+</div>
+
+<hr>
+
+<h2>Packages of this courier</h2>
+<% if @courier.packages.any? %>
+  <ul>
+    <% @courier.packages.each do |package| %>
+      <li><%= link_to package.tracking_number, package %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>This courier has no packages.</p>
+<% end %>

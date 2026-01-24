@@ -1,0 +1,51 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Package <%= @package.tracking_number %></h1>
+
+<p>
+  <strong>Sender address:</strong>
+  <%= @package.sender_address %>
+</p>
+
+<p>
+  <strong>Receiver address:</strong>
+  <%= @package.receiver_address %>
+</p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @package.status %>
+</p>
+
+<p>
+  <strong>Weight:</strong>
+  <%= @package.weight %>
+</p>
+
+<p>
+  <strong>Courier:</strong>
+  <% if @package.courier %>
+    <%= link_to "#{@package.courier.first_name} #{@package.courier.last_name}", @package.courier %>
+  <% else %>
+    (no courier)
+  <% end %>
+</p>
+
+<hr>
+
+<h2>Additional services</h2>
+<% if @package.additional_services.any? %>
+  <ul>
+    <% @package.additional_services.each do |service| %>
+      <li><%= link_to service.name, service %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No additional services.</p>
+<% end %>
+
+<hr>
+
+<%= link_to "Edit this package", edit_package_path(@package) %> |
+<%= link_to "Back to packages", packages_path %> |
+<%= button_to "Destroy this package", @package, method: :delete, data: { confirm: "Are you sure?" } %>

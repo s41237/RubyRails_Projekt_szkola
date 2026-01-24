@@ -1,0 +1,12 @@
+<% content_for :title, "Editing package service" %>
+
+<h1>Editing package service</h1>
+
+<%= render "form", package_service: @package_service %>
+
+<br>
+
+<div>
+  <%= link_to "Show this package service", @package_service %> |
+  <%= link_to "Back to package services", package_services_path %>
+</div>
